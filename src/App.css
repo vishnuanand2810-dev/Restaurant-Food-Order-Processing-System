@@ -1,38 +1,138 @@
-.App {
-  text-align: center;
+/* ========== RESET ========== */
+* {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ========== BODY ========== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f1f4f8;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ========== NAVBAR ========== */
+.navbar {
+  background: #1e90ff;
+  color: white;
+  padding: 15px 30px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-weight: 600;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* ========== PAGE CARD ========== */
+.page-container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ========== FORM ========== */
+.order-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 100px 140px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.order-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.order-form input:focus {
+  border-color: #1e90ff;
+  outline: none;
+}
+
+/* ========== BUTTONS ========== */
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn {
+  background: #1e90ff;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.primary-btn:hover {
+  background: #187bcd;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.status-btn {
+  background: #ecf0f1;
+}
+
+/* ========== ORDER ITEM ========== */
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fafb;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border-left: 6px solid;
+}
+
+/* ========== STATUS COLORS ========== */
+.status-Pending {
+  border-color: orange;
+}
+.status-Preparing {
+  border-color: #3498db;
+}
+.status-Ready {
+  border-color: green;
+}
+.status-Served {
+  border-color: gray;
+  opacity: 0.6;
+}
+
+/* ========== BADGE ========== */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: white;
+}
+
+.badge-Pending {
+  background: orange;
+}
+.badge-Preparing {
+  background: #3498db;
+}
+.badge-Ready {
+  background: green;
+}
+.badge-Served {
+  background: gray;
+}
+
+/* ========== EMPTY STATE ========== */
+.empty-text {
+  text-align: center;
+  color: #888;
+  font-style: italic;
 }

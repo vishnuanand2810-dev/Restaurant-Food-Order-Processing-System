@@ -1,31 +1,59 @@
+import { createContext, useContext, useEffect, useState } from "react";
 
-import { createContext, useState } from "react";
+const OrderContext = createContext();
 
-export const OrderContext = createContext();
-
-export const OrderProvider = ({ children }) => {
- const [orders, setOrders] = useState([
-  { id: 1, product: "Sample Order", quantity: 5 }
- ]);
-
- const addOrder = (product, quantity) => {
-  setOrders([
-   ...orders,
-   { id: Date.now(), product, quantity }
-  ]);
- };
-
- const updateQuantity = (id, change) => {
-  setOrders(
-   orders.map(o =>
-    o.id === id ? { ...o, quantity: o.quantity + change } : o
-   )
+export function OrderProvider({ children }) {
+  const [orders, setOrders] = useState(
+    JSON.parse(localStorage.getItem("orders")) || []
   );
- };
 
- return (
-  <OrderContext.Provider value={{ orders, addOrder, updateQuantity }}>
-   {children}
-  </OrderContext.Provider>
- );
-};
+  useEffect(() => {
+    localStorage.setItem("orders", JSON.stringify(orders));
+  }, [orders]);
+
+  const addOrder = (customer, item, qty) => {
+    setOrders((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        customer,
+        item,
+        qty,
+        status: "Pending",
+        time: new Date().toLocaleTimeString(),
+      },
+    ]);
+  };
+
+  const updateStatus = (id) => {
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === id
+          ? {
+              ...o,
+              status:
+                o.status === "Pending"
+                  ? "Preparing"
+                  : o.status === "Preparing"
+                  ? "Ready"
+                  : "Served",
+            }
+          : o
+      )
+    );
+  };
+
+  const clearOrders = () => setOrders([]);
+
+  return (
+    <OrderContext.Provider
+      value={{ orders, addOrder, updateStatus, clearOrders }}
+    >
+      {children}
+    </OrderContext.Provider>
+  );
+}
+
+export function useOrders() {
+  return useContext(OrderContext);
+}
